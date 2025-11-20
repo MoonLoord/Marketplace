@@ -8,7 +8,7 @@
     android:background="@android:color/white"
     tools:context=".EditarPerfilActivity">
 
-    <!-- AppBar (Barra Superior) con Botón de Retroceso -->
+    <!-- AppBar (Barra Superior) -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -22,9 +22,10 @@
             app:title="Editar perfil"
             app:titleTextColor="@android:color/white"
             app:navigationIcon="@drawable/ic_arrow_back_white" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- Contenido Principal -->
+    <!-- Contenido -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -35,7 +36,7 @@
             android:layout_height="wrap_content"
             android:padding="24dp">
 
-            <!-- 1. Círculo de Imagen de Perfil -->
+            <!-- Foto de perfil -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/card_perfil_editar"
                 android:layout_width="100dp"
@@ -56,7 +57,7 @@
                     android:src="@drawable/ic_launcher_foreground" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Botón Flotante para cambiar imagen -->
+            <!-- Botón cambiar imagen -->
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_cambiar_imagen"
                 android:layout_width="wrap_content"
@@ -70,7 +71,7 @@
                 android:layout_marginEnd="-8dp"
                 android:layout_marginBottom="-8dp" />
 
-            <!-- 2. Campo Nombres Completos -->
+            <!-- Nombre -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_nombres"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -88,7 +89,7 @@
                     tools:text="DiegoDev" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- 3. Campo Fecha de Nacimiento -->
+            <!-- Fecha de nacimiento -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_fecha_nac"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -100,7 +101,7 @@
                 app:startIconDrawable="@drawable/ic_calendar_month"
                 app:layout_constraintTop_toBottomOf="@id/til_nombres"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/til_telefono">
+                app:layout_constraintEnd_toStartOf="@id/ccp_selector_cod">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_fecha_nac"
@@ -112,7 +113,19 @@
                     tools:text="13/11/1999" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- 4. Campo Teléfono (Simulación simple sin librería de país) -->
+            <!-- Country Code Picker -->
+            <com.hbb20.CountryCodePicker
+                android:id="@+id/ccp_selector_cod"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:ccp_showFullName="false"
+                app:ccp_showFlag="true"
+                app:ccp_defaultNameCode="CL"
+                app:layout_constraintTop_toBottomOf="@id/til_nombres"
+                app:layout_constraintStart_toEndOf="@id/til_fecha_nac"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Teléfono -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_telefono"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -120,8 +133,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="Teléfono"
-                app:layout_constraintTop_toBottomOf="@id/til_nombres"
-                app:layout_constraintStart_toEndOf="@id/til_fecha_nac"
+                app:layout_constraintTop_toBottomOf="@id/ccp_selector_cod"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -132,7 +145,7 @@
                     tools:text="982254141" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- 5. Botón de Actualizar -->
+            <!-- Botón actualizar -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_actualizar"
                 android:layout_width="wrap_content"
@@ -144,7 +157,7 @@
                 android:textSize="16sp"
                 app:icon="@drawable/ic_edit"
                 app:iconGravity="textStart"
-                app:layout_constraintTop_toBottomOf="@id/til_fecha_nac"
+                app:layout_constraintTop_toBottomOf="@id/til_telefono"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
